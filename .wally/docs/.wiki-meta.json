@@ -1,0 +1,194 @@
+{
+  "generator": "wally-codewiki",
+  "language": "zh-CN",
+  "workspaceMode": "single-repo",
+  "generatedAt": "2026-11-29T06:01:14Z",
+  "commitHash": "3be7f3c68611ea39c5eabbb93d058e9182b40ab3",
+  "branch": "chore/wally-init-20261129-c4346",
+  "mode": "full",
+  "pageCount": 23,
+  "skippedHumanPages": [],
+  "driftWarnings": [],
+  "pageOrder": [
+    "INDEX.md",
+    "overview/system-architecture.md",
+    "overview/business-architecture.md",
+    "overview/callchain-panorama.md",
+    "overview/glossary.md",
+    "architecture/index.md",
+    "architecture/module-dep-matrix.md",
+    "architecture/road-segmentation-engine.md",
+    "architecture/meanshift-cli-entry.md",
+    "integrations/index.md",
+    "integrations/topology-and-mapping.md",
+    "integrations/downstream/opencv.md",
+    "business/index.md",
+    "business/road-region-segmentation.md",
+    "business/domain-models/index.md",
+    "contracts/api-reference.md",
+    "contracts/error-codes.md",
+    "contracts/configuration.md",
+    "operations/dev-and-test.md",
+    "operations/deployment-and-runtime.md",
+    "operations/runbook-and-observability.md",
+    "operations/pitfalls-and-adr.md",
+    "operations/boundary.md"
+  ],
+  "fileToDocs": {
+    "meanShift.cpp": [
+      "overview/glossary.md",
+      "overview/system-architecture.md",
+      "overview/business-architecture.md",
+      "overview/callchain-panorama.md",
+      "architecture/index.md",
+      "architecture/module-dep-matrix.md",
+      "architecture/meanshift-cli-entry.md",
+      "integrations/index.md",
+      "integrations/topology-and-mapping.md",
+      "integrations/downstream/opencv.md",
+      "business/index.md",
+      "business/road-region-segmentation.md",
+      "business/domain-models/index.md",
+      "contracts/api-reference.md",
+      "contracts/error-codes.md",
+      "contracts/configuration.md",
+      "operations/dev-and-test.md",
+      "operations/deployment-and-runtime.md",
+      "operations/runbook-and-observability.md",
+      "operations/pitfalls-and-adr.md",
+      "operations/boundary.md"
+    ],
+    "roadDetect.cpp": [
+      "overview/glossary.md",
+      "overview/system-architecture.md",
+      "overview/business-architecture.md",
+      "overview/callchain-panorama.md",
+      "architecture/index.md",
+      "architecture/module-dep-matrix.md",
+      "architecture/road-segmentation-engine.md",
+      "integrations/index.md",
+      "integrations/topology-and-mapping.md",
+      "integrations/downstream/opencv.md",
+      "business/index.md",
+      "business/road-region-segmentation.md",
+      "business/domain-models/index.md",
+      "contracts/error-codes.md",
+      "contracts/configuration.md",
+      "operations/dev-and-test.md",
+      "operations/deployment-and-runtime.md",
+      "operations/runbook-and-observability.md",
+      "operations/pitfalls-and-adr.md",
+      "operations/boundary.md"
+    ],
+    "roadDetect.h": [
+      "overview/glossary.md",
+      "overview/system-architecture.md",
+      "overview/callchain-panorama.md",
+      "architecture/index.md",
+      "architecture/module-dep-matrix.md",
+      "architecture/road-segmentation-engine.md",
+      "architecture/meanshift-cli-entry.md",
+      "integrations/index.md",
+      "integrations/downstream/opencv.md",
+      "business/road-region-segmentation.md",
+      "business/domain-models/index.md",
+      "contracts/api-reference.md",
+      "contracts/error-codes.md",
+      "contracts/configuration.md",
+      "operations/dev-and-test.md",
+      "operations/pitfalls-and-adr.md",
+      "operations/boundary.md"
+    ],
+    "README.md": [
+      "operations/dev-and-test.md",
+      "operations/boundary.md"
+    ],
+    ".gitignore": [
+      "operations/dev-and-test.md"
+    ]
+  },
+  "repoDeps": [],
+  "moduleTree": [
+    {
+      "page": "architecture/road-segmentation-engine.md",
+      "sourcePaths": ["roadDetect.h", "roadDetect.cpp"],
+      "dependsOn": ["integrations/downstream/opencv.md", "business/domain-models/index.md"],
+      "usedBy": ["architecture/meanshift-cli-entry.md", "business/road-region-segmentation.md", "overview/system-architecture.md"]
+    },
+    {
+      "page": "architecture/meanshift-cli-entry.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.h"],
+      "dependsOn": ["architecture/road-segmentation-engine.md", "integrations/downstream/opencv.md", "operations/deployment-and-runtime.md"],
+      "usedBy": ["contracts/api-reference.md", "overview/callchain-panorama.md"]
+    },
+    {
+      "page": "integrations/downstream/opencv.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.cpp", "roadDetect.h"],
+      "dependsOn": ["contracts/error-codes.md", "operations/deployment-and-runtime.md"],
+      "usedBy": ["integrations/index.md", "integrations/topology-and-mapping.md", "architecture/road-segmentation-engine.md", "architecture/module-dep-matrix.md"]
+    },
+    {
+      "page": "integrations/topology-and-mapping.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.cpp"],
+      "dependsOn": ["integrations/downstream/opencv.md", "business/road-region-segmentation.md"],
+      "usedBy": ["contracts/api-reference.md", "integrations/index.md"]
+    },
+    {
+      "page": "business/road-region-segmentation.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.cpp", "roadDetect.h"],
+      "dependsOn": ["business/domain-models/index.md", "integrations/downstream/opencv.md"],
+      "usedBy": ["business/index.md", "overview/business-architecture.md", "overview/callchain-panorama.md"]
+    },
+    {
+      "page": "business/domain-models/index.md",
+      "sourcePaths": ["roadDetect.h", "roadDetect.cpp", "meanShift.cpp"],
+      "dependsOn": ["architecture/road-segmentation-engine.md"],
+      "usedBy": ["business/index.md", "business/road-region-segmentation.md", "overview/glossary.md"]
+    },
+    {
+      "page": "contracts/api-reference.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.h"],
+      "dependsOn": ["integrations/topology-and-mapping.md", "contracts/error-codes.md", "business/road-region-segmentation.md"],
+      "usedBy": ["INDEX.md", "business/index.md"]
+    },
+    {
+      "page": "contracts/error-codes.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.cpp", "roadDetect.h"],
+      "dependsOn": ["operations/runbook-and-observability.md", "operations/pitfalls-and-adr.md"],
+      "usedBy": ["contracts/api-reference.md", "integrations/index.md", "contracts/configuration.md"]
+    },
+    {
+      "page": "contracts/configuration.md",
+      "sourcePaths": ["meanShift.cpp", "roadDetect.cpp", "roadDetect.h"],
+      "dependsOn": ["operations/deployment-and-runtime.md", "integrations/topology-and-mapping.md"],
+      "usedBy": ["INDEX.md", "overview/system-architecture.md"]
+    }
+  ],
+  "externalPages": [
+    {"path": "apis/index.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：API 文档规范模板，仅链接不复制不改写"},
+    {"path": "apis/_template.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：单接口契约模板"},
+    {"path": "sqls/README.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：数据库文档规范模板（本仓无数据库）"},
+    {"path": "unittest/unittest.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：单测规范模板（本仓无测试）"},
+    {"path": "integration_test/integration_test.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：集成测试规范模板（本仓无 IT 执行入口）"},
+    {"path": "devops/env.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：开发环境规范模板"},
+    {"path": "devops/test-env-deploy.md", "owner": "wally-init SOP", "reason": "SOP 外部权威页：测试环境部署规范模板"}
+  ],
+  "incrementalBaseline": {
+    "checkedHead": "3be7f3c68611ea39c5eabbb93d058e9182b40ab3",
+    "sourceTreeState": "clean (working tree modifications limited to .wally/docs/**, excluded from source scope)",
+    "note": "无旧基线（.wiki-meta.json 首次生成），走 FULL 模式；commitHash 推进至已验证 HEAD。"
+  },
+  "verification": {
+    "passed": true,
+    "unresolvedRefs": 0,
+    "truncatedPages": 0,
+    "duplicatePairs": 0,
+    "gates": {
+      "G1_header_human_and_meta": "PASS",
+      "G2_coverage_and_contracts": "PASS",
+      "G3_closure_and_anchoring": "PASS",
+      "G4_depth_dedup_and_lang": "PASS",
+      "G5_mermaid_safety": "PASS"
+    }
+  }
+}
