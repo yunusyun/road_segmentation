@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "deploy": {
+    "command": "",
+    "guide": "",
+    "verify": "",
+    "rollback": ""
+  },
+  "it": {
+    "command": "",
+    "guide": "",
+    "success_criteria": ""
+  },
+  "readiness": "pending",
+  "gaps": [
+    "No real deployment entry (command or script) found in README.md",
+    "No target environment or credential acquisition method documented",
+    "No real IT execution entry (command or script) found",
+    "No acceptance criteria or success criteria for IT documented"
+  ]
+}
